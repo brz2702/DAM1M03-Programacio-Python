@@ -5,7 +5,7 @@
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/PT6/.venv" />
     </content>
-    <orderEntry type="jdk" jdkName="~\OneDrive\Documentos\DAM\GitHub\DAM1M03-RA3-Estructures_de_control\DAM1M03-RA3-Estructures_de_control\.venv" jdkType="Python SDK" />
+    <orderEntry type="jdk" jdkName="~/Documents/GitHub/DAM1M03-Programacio-Python/.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
   </component>
 </module>
