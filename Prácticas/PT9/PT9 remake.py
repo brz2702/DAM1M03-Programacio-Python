@@ -17,6 +17,7 @@ flg021 = False
 flg022 = False
 salir = False
 while not salir:
+    #Menu0
     while flg0:
         print(Menu0)
         opcion = input("->Opción: ")
@@ -25,5 +26,41 @@ while not salir:
         else:
             opcion = int(opcion)
             if opcion == 1:
+                flg01 = True
             elif opcion == 2:
+                flg02 = True
             elif opcion == 3:
+                salir = True
+            flg0 = False
+
+    #Menu01
+    while flg01:
+        print(Menu01)
+        opcion = input("->Opción: ")
+        if not opcion.isdigit() or int(opcion) < 1 or int(opcion) > 3:
+            print("Opción no válida".center(25, "=") + "\n")
+        else:
+            opcion = int(opcion)
+            if opcion == 1:
+                flg011 = True
+            elif opcion == 2:
+                flg012 = True
+            elif opcion == 3:
+                flg0 = True
+            flg01 = False
+
+    # Menu02
+    while flg02:
+        print(Menu02)
+        opcion = input("->Opción: ")
+        if not opcion.isdigit() or int(opcion) < 1 or int(opcion) > 3:
+            print("Opción no válida".center(25, "=") + "\n")
+        else:
+            opcion = int(opcion)
+            if opcion == 1:
+                flg021 = True
+            elif opcion == 2:
+                flg022 = True
+            elif opcion == 3:
+                flg0 = True
+            flg02 = False
