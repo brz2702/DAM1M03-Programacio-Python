@@ -64,3 +64,5 @@ while not salir:
             elif opcion == 3:
                 flg0 = True
             flg02 = False
+
+    # (te puedes imaginar el resto, es copiar y pegar esa estructura de whiles)
