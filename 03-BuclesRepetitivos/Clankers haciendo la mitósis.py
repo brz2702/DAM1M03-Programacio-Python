@@ -1,3 +1,4 @@
+#EJERCICIO EJEMPLAR PARA LA PRUEBA DEL 15/10 (suponiendo que entre un ejercicio así)
 # En un sistema automatizado tenemos robots R1, drones D2 y estaciones de energía E.
 # Condición inicial sugerida para simular al menos 25 segundos sin extinción:
 #     • Robots R1: 10

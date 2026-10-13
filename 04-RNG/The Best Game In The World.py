@@ -20,9 +20,10 @@
 # una parella i dues parelles puntuen el mateix. Guanya el jugador que arribi a cinquanta punts.
 # Si guanya el jugador, s'afegirà al ranking
 import random
-menu = "\n" + "The Best Game In The World".center(75,"=") + "\n1)New Game\n2)New Player\n3)Show Ranking\n4)Rules\n5)Exit\n"
+menu = "\n" + "The Best Game In The World".center(75,"=") + "\n1)New Game\n2)New Player\n3)Show Ranking\n4)Rules\n5)Toggle resolve option\n6)Exit\n"
 rules = "\n" + "Rules".center(75,"=") + "\neach player trhows four d6s.\n- if a player rolls a quartet, they gain 15 points.\n- if a player rolls a trio, they gain 8 points.\n- if a player rolls at least one pair, they gain 2 points.\n- if each dice a player rolls has a different value, they gain no points.\nthe first player to get a score of 50 wins the game."
 exit = False
+resolve = True
 player_name = ""
 ranking = ""
 while not exit:
@@ -31,8 +32,8 @@ while not exit:
     if not option.isdigit():
         print("\nyou were suposed to input a number, not a character.")
         input("\npress enter to continue.")
-    elif int(option) < 1 or int(option) > 5:
-        print("\nyou were supposed to input a number from 1 to 5.")
+    elif int(option) < 1 or int(option) > 6:
+        print("\nyou were supposed to input a number from 1 to 6.")
         input("\npress enter to continue.")
     else:
         option = int(option)
@@ -48,7 +49,8 @@ while not exit:
                 bot_round = 0
                 round = 0
                 while player_score < 50 and bot_score < 50:
-                    input("\npress enter to resolve.\n")
+                    if resolve:
+                        input("\npress enter to resolve.\n")
                     round += 1
                     player_d1 = random.randint(1,6)
                     player_d2 = random.randint(1,6)
@@ -105,6 +107,22 @@ while not exit:
             print(rules)
             input("\npress enter to return to the main menu.")
         elif option == 5:
+            print("\nafter every round, you will have to press enter to continue te game.\npress D in this menu to disable this option.\nif it is already disabled, press E to enable it.")
+            if resolve:
+                print("this option is currently enabled.")
+            else:
+                print("this option is currently disabled.")
+            toggle = input()
+            if toggle == "D" or toggle == "d":
+                resolve = False
+                print("this option is now disabled.")
+            elif toggle == "E" or toggle =="e":
+                resolve = True
+                print("this option is now enabled.")
+            else:
+                print("you chose nothing.")
+            input("\npress enter to return to the main menu.")
+        elif option == 6:
             confirm = input("\nare you sure you want to exit the game?(Y/N)\n")
             if confirm == "Y" or confirm == "y":
                 if player_name == "":
