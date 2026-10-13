@@ -114,4 +114,4 @@ while ludopatia:
             if victories > derrotes:
                 print("Et retires guanyant!")
             else:
-                print("Més sotr la próxima vegada!")
+                print("Més sort la próxima vegada!")
