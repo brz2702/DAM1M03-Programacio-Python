@@ -20,6 +20,7 @@
 # una parella i dues parelles puntuen el mateix. Guanya el jugador que arribi a cinquanta punts.
 # Si guanya el jugador, s'afegirà al ranking
 import random
+<<<<<<< Updated upstream
 menu = "\n" + "The Best Game In The World".center(75,"=") + "\n1)New Game\n2)New Player\n3)Show Ranking\n4)Rules\n5)Toggle resolve option\n6)Exit\n"
 rules = "\n" + "Rules".center(75,"=") + "\neach player trhows four d6s.\n- if a player rolls a quartet, they gain 15 points.\n- if a player rolls a trio, they gain 8 points.\n- if a player rolls at least one pair, they gain 2 points.\n- if each dice a player rolls has a different value, they gain no points.\nthe first player to get a score of 50 wins the game."
 exit = False
@@ -130,3 +131,6 @@ while not exit:
                 else:
                     print(f"\nfarewell, {player_name}!")
                 exit = True
+=======
+menu = "The Best Game In The World"
+>>>>>>> Stashed changes
