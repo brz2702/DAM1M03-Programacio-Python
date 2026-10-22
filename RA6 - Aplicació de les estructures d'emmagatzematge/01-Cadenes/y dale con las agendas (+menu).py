@@ -1,5 +1,6 @@
 flg_00 = True
 flg_04 = False
+flg_05 = False
 exit = False
 option = ""
 main_menu = " Main Menu ".center(20,"=") + "\n1) See Contacts\n2) New Contact\n3) Edit Contact\n4) Delete Contact\n5) Search Contact\n6) Exit\n"
@@ -14,6 +15,7 @@ while not exit:
             input("Press enter to continue.\n")
         else:
             option = int(option)
+            #1) See Contacts
             if option == 1:
                 if main_string == "":
                     print("Contacts you save will show up here.\n(No contacts have been saved yet)")
@@ -44,6 +46,7 @@ while not exit:
                     print(table)
                 input("Press enter to go back.\n")
 
+            #2) New Contact
             elif option == 2:
                 name = input("Name: ")
                 address = input("Address: ")
@@ -57,20 +60,26 @@ while not exit:
                 for i in range(number_numbers):
                     phones += input("Phone number {}: ".format(i + 1)) + "#"
                 main_string += name + "*" + address + "*" + phones + ";"
-                print(main_string)
                 print("New contact saved successfully.\nPress enter to go back.\n")
+
+            #3) Edit Contact
             #elif option == 3:
 
-            #4) Delete user
+            #4) Delete Contact
             elif option == 4:
-                flg_04 = True
                 flg_00 = False
-            #elif option == 5:
+                flg_04 = True
+            #5) Search Contact
+            elif option == 5:
+                flg_00 = False
+                flg_05 = True
 
+            #6) Exit
             elif option == 6:
                 print("You left.")
                 exit = True
 
+        #Contact Deleting Menu
         while flg_04:
             delete_menu = " Delete Contact ".center(30,"=") + "\n"
             if main_string == "":
@@ -118,3 +127,16 @@ while not exit:
                             contact = main_string[start:end]
                         main_string = main_string[:start] + main_string[end + 1:]
                         input("Contact deleted successfully.\nPress enter to continue.\n")
+
+        #Contact Search Menu
+        while flg_05:
+            print(" Search Menu ".center(20,"=") + "\n1) Search by name\n2) Search by address\n3) Search buy number\n4) Go Back\n")
+            option5 = input("Option:\n")
+            if not option5.isdigit():
+                print("Non-numeric option.")
+                input("Press enter to continue.\n")
+            elif not int(option5) in range(1, 4):
+                print("Option out of range.")
+                input("Press enter to continue.\n")
+            else:
+                option5 = int(option5)
