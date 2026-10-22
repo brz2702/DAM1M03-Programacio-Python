@@ -60,7 +60,8 @@ while not exit:
                 for i in range(number_numbers):
                     phones += input("Phone number {}: ".format(i + 1)) + "#"
                 main_string += name + "*" + address + "*" + phones + ";"
-                print("New contact saved successfully.\nPress enter to go back.\n")
+                print(main_string)
+                input("New contact saved successfully.\nPress enter to go back.\n")
 
             #3) Edit Contact
             #elif option == 3:
