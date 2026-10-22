@@ -15,8 +15,10 @@ while omega_nodules < 11:
     else:
         print("You carved useless garbage.")
     if carves % 6 == 0:
+        input("Press enter to complete quest.")
         omega_planetes += 1
-        for i in range(5):
+        quest_rewards = random.randint(4, 8)
+        for i in range(quest_rewards):
             quest = random.randint(1, 100)
             if quest <= 2:
                 omega_nodules += 1
