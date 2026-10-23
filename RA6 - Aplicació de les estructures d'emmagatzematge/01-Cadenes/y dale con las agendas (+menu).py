@@ -1,4 +1,5 @@
 flg_00 = True
+flg_03 = False
 flg_04 = False
 flg_05 = False
 exit = False
@@ -29,11 +30,14 @@ while not exit:
                             start = end + 1
                             end = main_string.find(";", start)
                         contact = main_string[start:end]
-                        name = contact[:contact.find("*")]
-                        address = contact[contact.find("*") + 1: contact.find("*", contact.find("*") + 1)]
-                        phones = contact[contact.find("*", contact.find("*") + 1) +1 : contact.find(";")]
-                        for j in range(phones.count("#") + 1):
-                            if j == 0:
+                        separator1 = contact.find("*")
+                        separator2 = contact.find("*", separator1 + 1)
+                        name = contact[:separator1]
+                        address = contact[separator1 + 1:separator2]
+                        phones = contact[separator2 + 1:]
+
+                        for i in range(phones.count("#")):
+                            if i == 0:
                                 phone_start = 0
                                 phone_end = phones.find("#")
                                 phone = phones[phone_start:phone_end]
@@ -60,16 +64,18 @@ while not exit:
                 for i in range(number_numbers):
                     phones += input("Phone number {}: ".format(i + 1)) + "#"
                 main_string += name + "*" + address + "*" + phones + ";"
-                print(main_string)
                 input("New contact saved successfully.\nPress enter to go back.\n")
 
             #3) Edit Contact
-            #elif option == 3:
+            elif option == 3:
+                flg_00 = False
+                flg_03 = True
 
             #4) Delete Contact
             elif option == 4:
                 flg_00 = False
                 flg_04 = True
+
             #5) Search Contact
             elif option == 5:
                 flg_00 = False
@@ -79,6 +85,52 @@ while not exit:
             elif option == 6:
                 print("You left.")
                 exit = True
+
+        #Contact Editing Menu
+        while flg_03:
+            edit_menu1 = " Edit Contact ".center(30, "=") + "\n"
+            if main_string == "":
+                input("This option will be enabled once you have introduced at least one contact.\nPress enter to continue.\n")
+                flg_03 = False
+                flg_00 = True
+            else:
+                for i in range(main_string.count(";")):
+                    if i == 0:
+                        start = 0
+                        end = main_string.find(";")
+                    else:
+                        start = end + 1
+                        end = main_string.find(";", start)
+                    contact = main_string[start:end]
+                    name = contact[:contact.find("*")]
+                    address = contact[contact.find("*") + 1: contact.find("*", contact.find("*") + 1)]
+                    edit_menu1 += "{}. {:20}{:10}\n".format(i + 1, name, address)
+                    if i == main_string.count(";") - 1:
+                        edit_menu1 += "{}. Go Back".format(i + 2)
+                print(edit_menu1)
+                option3 = input("Option:\n")
+                if not option3.isdigit():
+                    print("Non-numeric option.")
+                    input("Press enter to continue.\n")
+                elif not int(option3) in range(main_string.count(";") + 2):
+                    print("Option out of range.")
+                    input("Press enter to continue.\n")
+                else:
+                    option3 = int(option3)
+                    if option3 == main_string.count(";") + 1:
+                        flg_03 = False
+                        flg_00 = True
+                    else:
+                        for i in range(option3):
+                            if i == 0:
+                                start = 0
+                                end = main_string.find(";")
+                            else:
+                                start = end + 1
+                                end = main_string.find(";", start)
+                            contact = main_string[start:end]
+                            name = contact[:contact.find("*")]
+                            address = contact[contact.find("*") + 1: contact.find("*", contact.find("*") + 1)]
 
         #Contact Deleting Menu
         while flg_04:
@@ -100,7 +152,7 @@ while not exit:
                     address = contact[contact.find("*") + 1: contact.find("*", contact.find("*") + 1)]
                     delete_menu += "{}. {:20}{:10}\n".format(i + 1, name, address)
                     if i == main_string.count(";") - 1:
-                        delete_menu += "{}. Exit".format(i + 2)
+                        delete_menu += "{}. Go Back".format(i + 2)
                 print(delete_menu)
                 option4 = input("Option:\n")
                 if not option4.isdigit():
@@ -129,7 +181,7 @@ while not exit:
                         main_string = main_string[:start] + main_string[end + 1:]
                         input("Contact deleted successfully.\nPress enter to continue.\n")
 
-        #Contact Search Menu
+        #Contact Search Menu (work in progress)
         while flg_05:
             print(" Search Menu ".center(20,"=") + "\n1) Search by name\n2) Search by address\n3) Search buy number\n4) Go Back\n")
             option5 = input("Option:\n")
