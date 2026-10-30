@@ -32,16 +32,16 @@ while not salir:
             # ver agenda
             #print("Mostramos agenda = ",agenda)
             if opc == 1:
-                datos = ""
+                data = ""
                 for i in range(len(agenda)):
-                    name = str(agenda[i][0])
-                    address = str(agenda[i][1])
+                    name = agenda[i][0]
+                    address = agenda[i][1]
                     for j in range(len(agenda[i][2])):
                         if j == 0:
-                            tfn = str(agenda[i][2][0])
+                            tfn = agenda[i][2][0]
                             data += "{:30}{:20}{:>20}\n".format(name, address, tfn)
                         else:
-                            tfn = str(agenda[i][2][j])
+                            tfn = agenda[i][2][j]
                             data += " " * 50 + "{:>20}\n".format(tfn)
                         if j == len(agenda[i][2])-1:
                             data += "-" * 70 + "\n"
@@ -53,25 +53,28 @@ while not salir:
                 new_name = input("Name: ").title()
                 new_address = input("Address: ").title()
                 tfn_count= ""
-                while not tfn_count.isdigit():
-                    tnf_count = input("How many different phone numbers?: ")
+                while not tfn_count.isdigit() or int(tfn_count) == 0:
+                    tfn_count = input("How many different phone numbers?: ")
                     if not tfn_count.isdigit():
                         input("Not Numeric Answer\nEnter To Continue")
+                    elif int(tfn_count) == 0:
+                        input("Invalid Answer\nEnter To Continue")
                     else:
-                        new_tfn = ""
-                        new_tfns = ""
+                        new_tfns = []
                         for i in range(int(tfn_count)):
+                            new_tfn = ""
                             while not new_tfn.isdigit():
-                                new_tfn = input(f"Phone Number {i}: ")
-                                if not new_tfns.isdigit():
-                new_contact = [[new_name, new_address, [new_tfns]]]
+                                new_tfn = input(f"Phone Number {i+1}: ")
+                                if not new_tfn.isdigit():
+                                    input("Not Numeric Answer\nEnter To Continue")
+                            new_tfns.append(new_tfn)
+                new_contact = [new_name, new_address, new_tfns]
                 for i in range(len(agenda)):
-                    if agenda[i][0] <= new_contact[0]:
-                        agenda = agenda.index(i, new_contact)
+                    if agenda[i][0] >= new_contact[0]:
+                        agenda.insert(i, new_contact)
                         break
                     elif i == len(agenda) - 1:
                         agenda.append(new_contact)
-                print(agenda)
             # edit
             if opc == 3:
                 flg_00 = False
@@ -126,13 +129,13 @@ while not salir:
                         flg_05 = False
                         flg_00 = True
                     if opc == 1:
-                        datos = ""
+                        data = ""
                         cadena_buscar = input("Nombre a Buscar\n")
 
-                        print(cabecera_tabla + datos)
+                        print(cabecera_tabla + data)
                         input("Enter To Continue")
                     if opc == 2:
-                        datos = ""
+                        data = ""
                         tfn_buscar = input("Tfn a buscar")
 
 
