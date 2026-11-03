@@ -9,8 +9,8 @@ data = ""
 menu00 = "my agenda".center(40,"*")+"\n" + "1)View Agenda\n2)New Contact\n3)Edit\n4)Delete Contact\n5)Search\n6)Exit"
 menu03 = "1)Edit Address\n2)Edit Tfn\n3)Go Back"
 menu032 = "1)Add Tfn\n2)Del Tfn\n3)Go Back"
-menu05 = "my agenda".center(40,"*") + "\n" +"1)Search By Name\n2)Search By Tfn\n3)Go Back"
-cabecera_tabla = "Agenda".center(70,"=")+"\n"+"{:30}{:20}{:>20}\n".format("Name","Address","Tfn") + "="*70+"\n"
+menu05 = " My agenda ".center(40,"*") + "\n" +"1)Search By Name\n2)Search By Tfn\n3)Go Back"
+cabecera_tabla = " Agenda ".center(70,"=")+"\n"+"{:30}{:20}{:>20}\n".format("Name","Address","Tfn") + "="*70+"\n"
 flg_00 = True
 flg_03 = False
 flg_04 = False
@@ -24,13 +24,12 @@ while not salir:
         if not opc.isdigit():
             print("Non-Numeric Option ")
             input("Enter to continue")
-        elif not int(opc)  in range(1,6):
+        elif not int(opc)  in range(1,7):
             print("Option Out Of Range")
             input("Enter to continue")
         else:
             opc = int(opc)
             # ver agenda
-            #print("Mostramos agenda = ",agenda)
             if opc == 1:
                 data = ""
                 for i in range(len(agenda)):
@@ -94,23 +93,25 @@ while not salir:
 
             # delete
             while flg_04:
-                menu = "Delete Contact".center(40, "*") + "\n"
-
-
-                print(menu)
+                delete_menu = " Delete Contact ".center(50, "=") + "\n"
+                for i in range(len(agenda)):
+                    delete_menu += "{}. {:20}{:10}\n".format(i + 1, agenda[i][0], agenda[i][1])
+                delete_menu += "{}. Go Back\n".format(i + 2)
+                print(delete_menu)
                 opc = input("Option:\n")
                 if not opc.isdigit():
                     print("Non-Numeric Option ")
                     input("Enter to continue")
-                elif not int(opc)  in range(1, agenda.count(";")+2):
+                elif not int(opc)  in range(1, len(agenda) + 2):
                     print("Option Out Of Range")
                     input("Enter to continue")
                 else:
                     opc = int(opc)
-                    # if opc == agenda.count(";")+1:
-                    #     flg_00 = True
-                    #     flg_04 = False
-                    # else:
+                    if opc == len(agenda) + 1:
+                        flg_00 = True
+                        flg_04 = False
+                    else:
+                        agenda.pop(opc - 1)
 
 
             # Find
