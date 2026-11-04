@@ -7,7 +7,7 @@ B1 = 100
 B2 = 50
 CA = 100
 resultados = "Segundo {:2}: B1: {:3} B2: {:3} CA: {:3}\n".format(segundos, B1, B2, CA)
-while B1 != 0 and B2 != 0 or B1 != 0 and CA != 0 or CA != 0 and B2 != 0:
+while B1 > 0 and B2 > 0 or B1 > 0 and CA > 0 or CA > 0 and B2 > 0:
     segundos += 1
     # Cada 1 segundo:
     #  - Las células CA se duplican.
@@ -38,18 +38,17 @@ while B1 != 0 and B2 != 0 or B1 != 0 and CA != 0 or CA != 0 and B2 != 0:
             if CA < 0:
                 CA = 0
         else:
-            B1 = 2 * (CA - CA % 2)
+            B1 = CA//2
             CA = CA % 2
         B1 *= 2
-    # Cada 4 segundos:
+    # Cada 4 segundos (se da por hecho que no ocurren simultàneamente):
     #  - Cada 5 células CA destruyen a 1 bacteria B1.
     #  - Cada 3 bacterias B1 destruyen a 1 bacteria B2.
     if segundos % 4 == 0:
-        aux = B1
         B1 -= CA//5
         if B1 < 0:
             B1 = 0
-        B2 -= aux//3
+        B2 -= B1//3
         if B2 < 0:
             B2 = 0
     resultados += ("Segundo {:2}: B1: {:3} B2: {:3} CA: {:3}\n".format(segundos, B1, B2, CA))
@@ -58,3 +57,4 @@ while B1 != 0 and B2 != 0 or B1 != 0 and CA != 0 or CA != 0 and B2 != 0:
 # La simulación continua mientras al menos dos poblaciones (B1, B2, CA) sigan vivas.
 # La simulación termina al dejar de cumplirse esta condición.
 print(resultados)
+# correcto
