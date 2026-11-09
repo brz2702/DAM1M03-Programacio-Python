@@ -4,7 +4,7 @@ import time
 #dynamic_element[2] = posY
 #dynamic_element[3] = dirX
 #dynamic_element[4] = dirY
-dynamic_element = ["X",1,0,1,0]
+dynamic_element = ["X",0,3,1,1]
 matrix = []
 dimension = 5
 
@@ -23,7 +23,11 @@ while True:
         data += "\n"
     print(data)
     #switching directions if dynamic_element collides with a wall (only works if initial position is not a wall)
-    if dynamic_element[1] == 0 or dynamic_element[1] == len(matrix[0]) - 1:
+    if dynamic_element[1] + dynamic_element[3] > dimension - 1 or dynamic_element[1] + dynamic_element[3] < 0:
         dynamic_element[3] *= -1
     dynamic_element[1] += int(dynamic_element[3])
+
+    if dynamic_element[2] + dynamic_element[4] > dimension - 1 or dynamic_element[2] + dynamic_element[4] < 0:
+        dynamic_element[4] *= -1
+    dynamic_element[2] += int(dynamic_element[4])
     time.sleep(1)

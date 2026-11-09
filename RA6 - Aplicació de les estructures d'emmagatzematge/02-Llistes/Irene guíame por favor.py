@@ -47,6 +47,7 @@ whatever_this_is = []
 whatever_this_is2 = []
 whatever_this_is3 = []
 whatever_this_is4 = []
+whatever_this_is5 = []
 dimension = ""
 
 while not dimension.isdigit():
@@ -148,6 +149,23 @@ for fila in range(len(whatever_this_is4)):
         wti4 += str(whatever_this_is4[fila][columna]).rjust(5)
     wti4 += "\n"
 
+#mal asunto
+for nueva_fila in range(dimension):
+    whatever_this_is5.append([])
+    for nueva_columna in range(dimension):
+        whatever_this_is5[nueva_fila].append(0)
+        for fila in range (nueva_fila - 1, nueva_fila + 2):
+            for columna in range (nueva_columna - 1, nueva_columna + 2):
+                if 0 <= fila < dimension and 0 <= columna < dimension and (nueva_fila != fila or nueva_columna != columna):
+                    whatever_this_is5[nueva_fila][nueva_columna] = whatever_this_is5[nueva_fila][nueva_columna] + matrix[fila][columna]
+
+wti5 = ""
+for fila in range(len(whatever_this_is5)):
+    for columna in range(len(whatever_this_is5[fila])):
+        wti5 += str(whatever_this_is5[fila][columna]).rjust(5)
+    wti5 += "\n"
+
+
 print("\nDefault matrix:\n", default_matrix, "\n", sep="")
 print("Transposed matrix:\n", transposed_matrix, "\n",sep="")
 print("Vertical reflection:\n", vertical_reflection, "\n", sep="")
@@ -156,3 +174,4 @@ print("Whatever this is:\n", wti, "\n", sep="")
 print("Whatever this is 2:\n", wti2, "\n", sep="")
 print("Whatever this is 3:\n", wti3, "\n", sep="")
 print("Whatever this is 4:\n", wti4, "\n", sep="")
+print("Whatever this is 5:\n", wti5, "\n", sep="")
