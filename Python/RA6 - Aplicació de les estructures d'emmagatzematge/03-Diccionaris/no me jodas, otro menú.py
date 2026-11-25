@@ -6,7 +6,7 @@ leave = False
 menu0 = "Welcome to the User Management Program".center(50, "*") + "\n1)Create User\n2)Modify User\n3)Show Users\n4)Find Users\n5)List Users\n6)Exit"
 menu04 = "1)Find Users by DNI\n2)Find Users by Name\n3)Go Back"
 menu05 = "1)List Users by DNI\n2)List Users by Name\n3)List Users by Address\n4)List Users by Total Purchase\n5)Go Back"
-
+menu_list = ""*90 + "\n{:10}{:25}{:25}{:15}{:>15}\n".format("DNI", "Nombre", "Direccion", "Tfn","Total Compras") + ""*90 + "\n"
 DniLetters = ('T','R','W','A','G','M','Y','F','P','D','X','B','N','J','Z','S','Q','V','H','L','C','K','E')
 user1 = {"name":"Pedro Javier Morales",  "address": "Flores 36 8º 2º", "tfn":["+0034345345345"],"purchases":[1234,423,23]}
 user2 = {"name":"Maite Lopez Miravet", "address":"Balmes 31 1º 2º","tfn":["+0034234234235","+0034239999235"],"purchases":[12344]}
@@ -67,126 +67,131 @@ while not leave:
                 flg04 = False
                 flg0 = True
 
-    while flg05:
+    while flag_05:
         print(menu05)
-        option = input("Option:\n")
-        if not option in ["1", "2", "3", "4", "5"]:
-            input("Invalid Option\nEnter to Continue...")
+        opt = input("Option: ")
+        if not opt.isdigit() or int(opt) not in range(1, 7):
+            print("Invalid Option")
+            input("Press any key to continue")
         else:
-            if option == "1":
-                print("Listing Users by DNI")
-                dni_list = list(users.keys())
-
-                for step in range(len(dni_list) - 1):
-                    for i in range(len(dni_list) - (step + 1)):
-                        if dni_list[i] > dni_list[i + 1]:
-                            aux = dni_list[i]
-                            dni_list[i] = dni_list[i + 1]
-                            dni_list[i + 1] = aux
-
+            opt = int(opt)
+            if opt == 1:
+                users_dni = list(users.keys())
+                for j in range(len(users_dni) - 1):
+                    for i in range(len(users_dni) - 1 - j):
+                        if users_dni[i] > users_dni[i + 1]:
+                            aux = users_dni[i]
+                            users_dni[i] = users_dni[i + 1]
+                            users_dni[i + 1] = aux
                 data = ""
-                for dni in dni_list:
-                    purchase_total = 0
-                    for j in range(len(users[i]["purchases"])):
-                        purchase_total += users[i]["purchases"][j]
+                for dni in users_dni:
+                    totalb = 0
+                    name = users[dni]["nombre"]
+                    address = users[dni]["direccion"]
+                    buy_list = users[dni]["compras"]
+                    for buy in buy_list:
+                        totalb = totalb + buy
+                    tfns = users[dni]["tfn"]
+                    for i in range(len(tfns)):
+                        if i == 0:
+                            data = data + "{:10}{:25}{:25}{:15}{:>15}\n".format(dni, name, address, tfns[i], totalb)
+                        else:
+                            data = data + "{:60}{:15}\n".format("", tfns[i])
+                    data = data + "-" * 90 + "\n"
+                print(menu_list + data)
+                input("Press any key to continue")
 
-                for j in range(len(users[i]["tfn"])):
-                    tfn = users[i]["tfn"][j]
-                    if j == 0:
-                        data += ("{:10}{:25}{:25}{:17}{:>13}").format(i, users[i]["nombre"],users[i]["address"], tfn, purchase_total) + "\n"
-                    else:
-                        data += "{:60}{}".format("", users[i]["tfn"][j]) + "\n"
-
-                data += "-" * 90 + "\n"
-                print(data)
-
-            elif option == "2":
-                print("Listing Users by Name")
-                dni_list = list(users.keys())
-
-                for step in range(len(dni_list) - 1):
-                    for i in range(len(dni_list) - (step + 1)):
-                        if users[dni_list[i]]["name"] > users[dni_list[i + 1]]["name"]:
-                            aux = dni_list[i]
-                            dni_list[i] = dni_list[i + 1]
-                            dni_list[i + 1] = aux
-
+            elif opt == 2:
+                users_dni = list(users.keys())
+                for j in range(len(users_dni) - 1):
+                    for i in range(len(users_dni) - 1 - j):
+                        if users[users_dni[i]]["nombre"] > users[users_dni[i + 1]]["nombre"]:
+                            aux = users_dni[i]
+                            users_dni[i] = users_dni[i + 1]
+                            users_dni[i + 1] = aux
                 data = ""
-                for dni in dni_list:
-                    purchase_total = 0
-                    for j in range(len(users[i]["purchases"])):
-                        purchase_total += users[i]["purchases"][j]
+                for dni in users_dni:
+                    totalb = 0
+                    name = users[dni]["nombre"]
+                    address = users[dni]["direccion"]
+                    buy_list = users[dni]["compras"]
+                    for buy in buy_list:
+                        totalb = totalb + buy
+                    tfns = users[dni]["tfn"]
+                    for i in range(len(tfns)):
+                        if i == 0:
+                            data = data + "{:10}{:25}{:25}{:15}{:>15}\n".format(dni, name, address, tfns[i], totalb)
+                        else:
+                            data = data + "{:60}{:15}\n".format("", tfns[i])
+                    data = data + "-" * 90 + "\n"
+                print(menu_list + data)
+                input("Press any key to continue")
 
-                for j in range(len(users[i]["tfn"])):
-                    tfn = users[i]["tfn"][j]
-                    if j == 0:
-                        data += ("{:10}{:25}{:25}{:17}{:>13}").format(i, users[i]["nombre"], users[i]["address"], tfn, purchase_total) + "\n"
-                    else:
-                        data += "{:60}{}".format("", users[i]["tfn"][j]) + "\n"
-
-                data += "-" * 90 + "\n"
-                print(data)
-
-            elif option == "3":
-                print("Listing Users by Address")
-                dni_list = list(users.keys())
-
-                for step in range(len(dni_list) - 1):
-                    for i in range(len(dni_list) - (step + 1)):
-                        if users[dni_list[i]]["address"] > users[dni_list[i + 1]]["address"]:
-                            aux = dni_list[i]
-                            dni_list[i] = dni_list[i + 1]
-                            dni_list[i + 1] = aux
-
+            elif opt == 3:
+                users_dni = list(users.keys())
+                for j in range(len(users_dni) - 1):
+                    for i in range(len(users_dni) - 1 - j):
+                        if users[users_dni[i]]["direccion"] > users[users_dni[i + 1]]["direccion"]:
+                            aux = users_dni[i]
+                            users_dni[i] = users_dni[i + 1]
+                            users_dni[i + 1] = aux
                 data = ""
-                for dni in dni_list:
-                    purchase_total = 0
-                    for j in range(len(users[i]["purchases"])):
-                        purchase_total += users[i]["purchases"][j]
+                for dni in users_dni:
+                    totalb = 0
+                    name = users[dni]["nombre"]
+                    address = users[dni]["direccion"]
+                    buy_list = users[dni]["compras"]
+                    for buy in buy_list:
+                        totalb = totalb + buy
+                    tfns = users[dni]["tfn"]
+                    for i in range(len(tfns)):
+                        if i == 0:
+                            data = data + "{:10}{:25}{:25}{:15}{:>15}\n".format(dni, name, address, tfns[i], totalb)
+                        else:
+                            data = data + "{:60}{:15}\n".format("", tfns[i])
+                    data = data + "-" * 90 + "\n"
+                print(menu_list + data)
+                input("Press any key to continue")
 
-                for j in range(len(users[i]["tfn"])):
-                    tfn = users[i]["tfn"][j]
-                    if j == 0:
-                        data += ("{:10}{:25}{:25}{:17}{:>13}").format(i, users[i]["nombre"], users[i]["address"], tfn, purchase_total) + "\n"
-                    else:
-                        data += "{:60}{}".format("", users[i]["tfn"][j]) + "\n"
-
-                data += "-" * 90 + "\n"
-                print(data)
-
-            elif option == "4":
-                print("Listing Users by Total Purchase")
-                dni_list = list(users.keys())
-
-                for step in range(len(dni_list) - 1):
-                    for i in range(len(dni_list) - (step + 1)):
-                        i_purchases = 0
-                        i_1_purchases = 0
-                        for purchase in users[dni_list[i]]["purchases"]:
-                                i_purchases += purchase
-                        for purchase in users[dni_list[i + 1]]["purchases"]:
-                                i_1_purchases += purchase
-                        if i_purchases > i_1_purchases:
-                            aux = dni_list[i]
-                            dni_list[i] = dni_list[i + 1]
-                            dni_list[i + 1] = aux
-
+            elif opt == 4:
+                users_dni = list(users.keys())
+                total_buy = {}
+                for dni in users:
+                    total_buy[dni] = 0
+                    for buy in users[dni]["compras"]:
+                        total_buy[dni] = total_buy[dni] + buy
+                for j in range(len(users_dni) - 1):
+                    for i in range(len(users_dni) - 1 - j):
+                        # buy_list = users[users_dni[i]]["compras"]
+                        # totalb = 0
+                        # totalb2 = 0
+                        # for buy in buy_list:
+                        #     totalb = totalb + buy
+                        # buy_list2 = users[users_dni[i + 1]]["compras"]
+                        # for buy in buy_list2:
+                        #     totalb2 = totalb2 + buy
+                        if total_buy[users_dni[i]] < total_buy[users_dni[i + 1]]:
+                            aux = users_dni[i]
+                            users_dni[i] = users_dni[i + 1]
+                            users_dni[i + 1] = aux
                 data = ""
-                for dni in dni_list:
-                    purchase_total = 0
-                    for j in range(len(users[i]["purchases"])):
-                        purchase_total += users[i]["purchases"][j]
+                for dni in users_dni:
+                    totalb = 0
+                    name = users[dni]["nombre"]
+                    address = users[dni]["direccion"]
+                    buy_list = users[dni]["compras"]
+                    for buy in buy_list:
+                        totalb = totalb + buy
+                    tfns = users[dni]["tfn"]
+                    for i in range(len(tfns)):
+                        if i == 0:
+                            data = data + "{:10}{:25}{:25}{:15}{:>15}\n".format(dni, name, address, tfns[i], totalb)
+                        else:
+                            data = data + "{:60}{:15}\n".format("", tfns[i])
+                    data = data + "-" * 90 + "\n"
+                print(menu_list + data)
+                input("Press any key to continue")
 
-                for j in range(len(users[i]["tfn"])):
-                    tfn = users[i]["tfn"][j]
-                    if j == 0:
-                        data += ("{:10}{:25}{:25}{:17}{:>13}").format(i, users[i]["nombre"], users[i]["address"], tfn, purchase_total) + "\n"
-                    else:
-                        data += "{:60}{}".format("", users[i]["tfn"][j]) + "\n"
-
-                data += "-" * 90 + "\n"
-                print(data)
-
-            elif option == "5":
-                flg05 = False
-                flg0 = True
+            else:
+                flag_05 = False
+                flag_00 = True
