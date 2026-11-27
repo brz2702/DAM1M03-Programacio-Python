@@ -81,9 +81,9 @@ def intersection(list1, list2):
 
 def procedure(list):
     histogram = ""
-    for row in list:
+    for row in range(len(list)):
         histogram += "*" * list[row] + "\n"
-    print(histogram)
+    print("Histogram:", histogram, sep="\n")
 
 while not leave:
     option = display_menu(menu)
