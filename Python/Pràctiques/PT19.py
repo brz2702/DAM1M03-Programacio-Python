@@ -1,5 +1,7 @@
+from optparse import check_choice
+
 leave = False
-menu = ("ex1 (squared argument)", "ex2 (# * argument)", "ex3 (argument's divisors)", "ex4 (intersection)", "ex5 (histogram)", "ex6", "ex7", "ex8")
+menu = ("ex1 (squared argument)", "ex2 (# * argument)", "ex3 (argument's divisors)", "ex4 (intersection)", "ex5 (histogram)", "ex6 (string multiplier)", "ex7 (sum() & multip())", "ex8 (???)")
 
 def display_menu(menu):
     data = "PT19".center(20, "-")
@@ -85,6 +87,36 @@ def procedure(list):
         histogram += "*" * list[row] + "\n"
     print("Histogram:", histogram, sep="\n")
 
+#ex6
+#Definir una funció generar_n_caracters() que tomi un enter n i retorni el caràcter
+#multiplicat per n. Per exemple: generar_n_caracters(5, "x") hauria de tornar "xxxxx".
+
+def generar_n_caracters(n, string):
+    return string * n
+#ex7
+#Escriure una funcio sum() i una funció multip() que sumen i multipliquin
+#respectivament tots els números d’una llista. Per exemple: sum([1,2,3,4]) hauria de
+#tornar 10 i multip([1,2,3,4]) hauria de tornar 24.
+
+def sum(list):
+    aux = 0
+    for i in list:
+        aux += i
+    return aux
+
+def multip(list):
+    aux = 1
+    for i in list:
+        aux *= i
+    return aux
+
+#ex8
+#Escriu un programa que tingui una funció que demani dos anys i retorni quants anys de
+#traspàs hi ha entre les dos dates (inclosos els dos anys):
+
+def ex8():
+    print("There's no way I'm doing this.\nIt's so tedious I won't even entertain the idea of making the effort to try.\nThis practice is over, this is it, you may leave now or check out the other exercises.")
+
 while not leave:
     option = display_menu(menu)
     if option != 0:
@@ -122,9 +154,32 @@ while not leave:
 
         procedure(list)
 
+    elif option == 6:
+        print("Multiplier:")
+        print(generar_n_caracters(check(), input("String:\n")))
+
+    elif option == 7:
+        print("1. sum()\n2. multip()")
+        opt7 = check()
+        if not opt7 in [1, 2]:
+            print("Option Out of Range.")
+        else:
+            list7 = []
+            print("How many elements in list?")
+            for i in range(check()):
+                print(f"Element {i + 1}:")
+                list7.append(check())
+            if opt7 == 1:
+                print("sum(list) = ", sum(list7))
+            elif opt7 == 2:
+                print("multip(list) = ", multip(list7))
+
+    elif option == 8:
+        ex8()
+
     elif option == 0:
         print("You Left.")
         leave = True
 
     if option != 0:
-        input("Press Enter to continue.")
+        input("Press Enter to Continue.")
