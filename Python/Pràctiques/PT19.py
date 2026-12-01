@@ -1,15 +1,12 @@
-from optparse import check_choice
-
 leave = False
-menu = ("ex1 (squared argument)", "ex2 (# * argument)", "ex3 (argument's divisors)", "ex4 (intersection)", "ex5 (histogram)", "ex6 (string multiplier)", "ex7 (sum() & multip())", "ex8 (???)")
+main_menu = ("ex1 (squared argument)", "ex2 (# * argument)", "ex3 (argument's divisors)", "ex4 (intersection)", "ex5 (histogram)", "ex6 (string multiplier)", "ex7 (sum() & multip())", "ex8 (???)")
 
 def display_menu(menu):
-    data = "PT19".center(20, "-")
+    data = "PTXX".center(20, "-")
     for i in range(len(menu)):
         data += "\n" + f"{i + 1}) " + menu[i]
     data += "\n0) leave"
-    valid = False
-    while not valid:
+    while True:
         print(data)
         option = input("Option:\n")
         if not option.isdigit():
@@ -17,17 +14,14 @@ def display_menu(menu):
         elif not int(option) in range(len(menu) + 1):
             print("Invalid Option")
         else:
-            valid = True
             return int(option)
 
 def check():
-    valid = False
-    while not valid:
+    while True:
         argument = input("Numeric Argument = ")
         if not argument.isdigit():
             print("Non-Numeric Argument")
         else:
-            valid = True
             return int(argument)
 
 #ex1
@@ -118,20 +112,20 @@ def ex8():
     print("There's no way I'm doing this.\nIt's so tedious I won't even entertain the idea of making the effort to try.\nThis practice is over, this is it, you may leave now or check out the other exercises.")
 
 while not leave:
-    option = display_menu(menu)
-    if option != 0:
-        print(f"Running ex{option}:")
+    opt = display_menu(main_menu)
+    if opt != 0:
+        print(f"Running ex{opt}:")
 
-    if option == 1:
+    if opt == 1:
         ex1()
 
-    elif option == 2:
+    elif opt == 2:
         ex2()
 
-    elif option == 3:
+    elif opt == 3:
         ex3()
 
-    elif option == 4:
+    elif opt == 4:
         list1 = []
         list2 = []
 
@@ -145,7 +139,7 @@ while not leave:
 
         intersection(list1, list2)
 
-    elif option == 5:
+    elif opt == 5:
         list = []
         print("Histogram height:")
         for i in range(check()):
@@ -154,15 +148,15 @@ while not leave:
 
         procedure(list)
 
-    elif option == 6:
+    elif opt == 6:
         print("Multiplier:")
         print(generar_n_caracters(check(), input("String:\n")))
 
-    elif option == 7:
+    elif opt == 7:
         print("1. sum()\n2. multip()")
         opt7 = check()
         if not opt7 in [1, 2]:
-            print("Option Out of Range.")
+            print("opt Out of Range.")
         else:
             list7 = []
             print("How many elements in list?")
@@ -174,12 +168,12 @@ while not leave:
             elif opt7 == 2:
                 print("multip(list) = ", multip(list7))
 
-    elif option == 8:
+    elif opt == 8:
         ex8()
 
-    elif option == 0:
+    elif opt == 0:
         print("You Left.")
         leave = True
 
-    if option != 0:
+    if opt != 0:
         input("Press Enter to Continue.")
