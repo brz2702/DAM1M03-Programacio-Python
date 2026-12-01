@@ -93,6 +93,7 @@ while not leave:
                                 player_turn = False
                             else:
                                 input("The Chamber Was Empty.\nYou Play Again.")
+
                         elif action.upper() == "B":
                             input("You Aim The Gun To Bot's Head...")
                             if live_round:
@@ -109,20 +110,25 @@ while not leave:
                             input("You Chose Nothing. The Bot Takes The Chance And Grabs The Gun.\nMaybe You Should Consider Acting Next Time.")
                             player_turn = False
                     else:
-                        # bot action according to behavior
-                        if randomness:
+                        #Counting current live rounds
+                        current_live_rounds = 0
+                        for j in range(len(ammo)):
+                            if ammo[j] == 1:
+                                current_live_rounds += 1
+
+                        #Bot action according to behavior
+                        if current_live_rounds == 0:
+                            bot_action = 0
+                        elif randomness:
                             bot_action = random.randrange(2)
                         elif aggression:
                             bot_action = 1
                         elif coldness:
-                            current_live_rounds = 0
-                            for i in range(len(ammo)):
-                                if ammo[i] == 1:
-                                    current_live_rounds += 1
                             if current_live_rounds >= len(ammo) / 2:
                                 bot_action = 1
                             else:
                                 bot_action = 0
+
                         if bot_action == 0:
                             input("The Bot Aims The Gun To His Head...")
                             if live_round:
@@ -135,6 +141,7 @@ while not leave:
                                 player_turn = True
                             else:
                                 input("The Chamber Was Empty.\nThe Bot Plays Again.")
+
                         elif bot_action == 1:
                             input("The Bot Aims The Gun To Your Head...")
                             if live_round:
@@ -148,6 +155,7 @@ while not leave:
                                 input("The Chamber Was Empty.\nThe Bot Hands You The Gun.")
                             player_turn = True
                     ammo.pop(0)
+
         if player_HP == starting_HP:
             input("Flawless Victory!")
         elif bot_HP == starting_HP:
