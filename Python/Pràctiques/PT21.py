@@ -1,8 +1,8 @@
 leave = False
-main_menu = ("ex1", "ex2", "ex3", "ex4")
+main_menu = ("ex1", "ex2", "ex3", "ex4", "ex5")
 
 def display_menu(menu):
-    data = "PT20".center(20, "-")
+    data = "PT21".center(20, "-")
     for i in range(len(menu)):
         data += "\n" + f"{i + 1}) " + menu[i]
     data += "\n0) leave"
@@ -25,6 +25,20 @@ def check(mn = 0, mx = ""):
             return int(argument)
     else:
         return int(argument)
+
+###########################################3ex1 functions###########################################
+def three_lines():
+    print("\n"*3)
+
+def nine_lines():
+    three_lines()
+    three_lines()
+    three_lines()
+
+def clean_screen():
+    print("\n"*25)
+
+####################################################################################################
 
 while not leave:
     opt = display_menu(main_menu)
