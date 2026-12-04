@@ -1,14 +1,14 @@
 leave = False
 main_menu = ("ex1", "ex2", "ex3", "ex4")
 
-def display_menu(menu):
-    data = "PTXX".center(20, "-")
+def display_menu(menu, header):
+    data = header
     for i in range(len(menu)):
         data += "\n" + f"{i + 1}) " + menu[i]
     data += "\n0) leave"
     while True:
         print(data, "Option:", sep="\n")
-        option = check(mx = len(menu) + 1)
+        option = check(mx = len(menu))
         if option is not None:
             return option
 
@@ -27,7 +27,7 @@ def check(mn = 0, mx = ""):
         return int(argument)
 
 while not leave:
-    opt = display_menu(main_menu)
+    opt = display_menu(main_menu, "PTXX".center(20, "-"))
     if opt == 0:
         print("You Left.")
         leave = True

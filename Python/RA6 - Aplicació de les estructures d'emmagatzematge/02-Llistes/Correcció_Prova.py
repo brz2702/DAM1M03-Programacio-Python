@@ -6,7 +6,7 @@ for i in range(100):
     lista.append(random.randrange(100))
 print(lista)
 
-for pasada in range(len(lista)):
+for pasada in range(len(lista) - 1):
     for i in range(len(lista) - (pasada + 1)):
         if lista[i] > lista[i + 1]:
             aux = lista[i]
@@ -16,7 +16,7 @@ print(lista)
 
 #ex2 (soy un fraude y no supe hacerlo cfff)
 print("\nex2")
-for pasada in range(len(lista)):
+for pasada in range(len(lista) - 1):
     for i in range(len(lista) - 1, pasada, - 1):
         if lista[i] > lista[i - 1]:
             aux = lista[i]
