@@ -43,8 +43,8 @@ palabras = [
     "baldio", "osmosis", "neurofibromatosis", "yemen", "endoscopia", "azabache",
     "marfileño", "tintilante", "tungsteno"
 ]
-#palabra = random.choice(palabras)
-palabra = "azabache"
+palabra = random.choice(palabras)
+
 letras_acertadas = []
 letras_falladas = []
 vidas = 8
