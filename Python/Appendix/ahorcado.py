@@ -41,7 +41,7 @@ palabras = [
 
     # Por joder (cortesía de brz2702)
     "baldio", "osmosis", "neurofibromatosis", "yemen", "endoscopia", "azabache",
-    "marfileño", "tintilante", "tungsteno"
+    "marfileño", "tintilante", "tungsteno", "zarandaja"
 ]
 palabra = random.choice(palabras)
 
