@@ -9,8 +9,7 @@ leave = False
 def display_menu(menu0, data):
     for i in range(len(menu0)):
         data += f"\n{i + 1}) " + menu0[i]
-    valid = False
-    while not valid:
+    while True:
         print(data)
         option = input("Option:\n")
         if not option.isdigit():
@@ -18,8 +17,8 @@ def display_menu(menu0, data):
         elif not int(option) in range(1, len(menu0) + 1):
             print("Invalid Option")
         else:
-            valid = True
             return int(option)
+        break
 
 while not leave:
     option = display_menu(menu0, header0)
@@ -47,15 +46,14 @@ while not leave:
         live_rounds = int(live_rounds)
 
         #Setting HP
-        reasonable_HP = False
-        while not reasonable_HP:
+        while True:
             player_HP = input("How Much HP?(capped at 10):\n")
             if not player_HP.isdigit():
                 print("Non-Numeric Option")
             elif int(player_HP) > 10:
                 print("That Exceeds The HP Cap.")
             else:
-                reasonable_HP = True
+                break
 
         player_HP = int(player_HP)
         starting_HP = player_HP
@@ -169,14 +167,10 @@ while not leave:
               "2) Aggressive: The Bot Will Always Shoot At You.",
               "3) Cold: The Bot Will Use Probability To Calculate Who To Shoot.",
               "You Will Then Chose How Many Bullets Will Be Loaded And How Much Health Both Of You Will Have.",
-              "Each Turn, You Will Choose Whether Shooting Yourself Or The Bot.",
-              "Bullets Will Take Away 1HP (Obviously, 0HP Means Death).",
-              "Shooting Yourself When The Chamber Is Empty Grants An Additional Turn.",
-              "Shooting The Bot With An Empty Chamber Will End Your Turn And Begin The Bot's.",
-              "Shooting Yourself Or The Bot With A Bullet Will End Your Turn.",
-              "The Same Logic Applies To The Bot's Turns.", sep = "\n")
+              "Each Turn, You Will Choose Whether Shooting Yourself Or Your Opponent.",
+              "Shooting Yourself Without Taking Damage Grants An Additional Turn.",
+              "Bullets Will Take Away 1HP (Obviously, 0HP Means Death).", sep="\n")
         input("Press enter to head back.")
-
     elif option == 3:
         print("You Left.")
         leave = True
