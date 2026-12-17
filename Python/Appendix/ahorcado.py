@@ -44,7 +44,8 @@ palabras = [
     "marfileño", "tintilante", "tungsteno", "zarandaja", "carboxilico", "aguinaldo",
     "laceracion", "perfido", "boñiga", "cañamo", "uretra", "circuncision", "sodomia",
     "castidad", "plexo", "homeostasis", "inmiscible", "cleptomania", "blasfemia",
-    "triquiñuela", "contusion", "urticaria", "hemorragia"
+    "triquiñuela", "contusion", "urticaria", "hemorragia", "bohemio", "maniqueista"
+    "alcornoque"
 ]
 while True:
     palabra = random.choice(palabras)

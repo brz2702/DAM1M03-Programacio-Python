@@ -49,6 +49,16 @@ while True:
             changes = change(board, input("Choose an unmarked square to mark (number between 1 and 9)."), current_player)
             if changes != None:
                 board = changes
+            blanks = 0
+            for i in range(len(board)):
+                for j in range(len(board[i])):
+                    if board[i][j] == "·":
+                        blanks +=1
+            if blanks == 0:
+                print(display_board(board))
+                the_game_is_on = False
+                print("It's a tie!")
+
             for i in range(len(board)):
                 if board[i][0] == board[i][1] == board[i][2] != "·" or board[0][i] == board[1][i] == board[2][i] != "·" or board[0][0] == board[1][1] == board[2][2] != "·" or board[0][2] == board[1][1] == board[2][0] != "·":
                     print(display_board(board))

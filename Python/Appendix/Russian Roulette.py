@@ -163,7 +163,19 @@ while not leave:
 
     elif option == 2:
         print("The Rules".center(100, "="))
-        input("Upon Starting A New Game, You Will Enter A Name.\nThen, You Will Choose One Of Three Different Behaviours For The Bot:\n1) Random: Bot's Decisions Will Be Completely Randomized.\n2) Aggressive: The Bot Will Always Shoot At You.\n3) Cold: The Bot Will Use Probability To Calculate Who To Shoot.\nYou Will Then Chose How Many Bullets Will Be Loaded And How Much Health Both Of You Will Have.\nEach Turn, You Will Choose Whether Shooting Yourself Or The Bot.\nBullets Will Take Away 1HP (Obviously, 0HP Means Death).\nShooting Yourself When The Chamber Is Empty Grants An Additional Turn.\nShooting The Bot With An Empty Chamber Will End Your Turn And Begin The Bot's.\nShooting Yourself Or The Bot With A Bullet Will End Your Turn.\nThe Same Logic Applies To The Bot's Turns.\nPress Enter To Go Back.")
+        print("Upon Starting A New Game, You Will Enter A Name.",
+              "Then, You Will Choose One Of Three Different Behaviours For The Bot:",
+              "1) Random: Bot's Decisions Will Be Completely Randomized.",
+              "2) Aggressive: The Bot Will Always Shoot At You.",
+              "3) Cold: The Bot Will Use Probability To Calculate Who To Shoot.",
+              "You Will Then Chose How Many Bullets Will Be Loaded And How Much Health Both Of You Will Have.",
+              "Each Turn, You Will Choose Whether Shooting Yourself Or The Bot.",
+              "Bullets Will Take Away 1HP (Obviously, 0HP Means Death).",
+              "Shooting Yourself When The Chamber Is Empty Grants An Additional Turn.",
+              "Shooting The Bot With An Empty Chamber Will End Your Turn And Begin The Bot's.",
+              "Shooting Yourself Or The Bot With A Bullet Will End Your Turn.",
+              "The Same Logic Applies To The Bot's Turns.", sep = "\n")
+        input("Press enter to head back.")
 
     elif option == 3:
         print("You Left.")
